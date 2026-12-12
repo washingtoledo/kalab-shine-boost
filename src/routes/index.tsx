@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Linkedin, Instagram, Menu, X } from "lucide-react";
+import { Linkedin, Instagram, Menu, X, ArrowRight, Check, Eye, GitBranch, LineChart, Unplug } from "lucide-react";
 const fundadorSrc = "/fundador-ka-lab.jpg";
 const logoAsset = { url: '/logo.png' };
 
@@ -9,42 +9,42 @@ const LINKEDIN_URL = "https://www.linkedin.com/company/kalabgrowth";
 const INSTAGRAM_URL = "https://www.instagram.com/kalabgrowth";
 
 const navLinks = [
-  { href: "#manifesto", label: "Essência" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#jornada", label: "Jornada" },
-  { href: "#filosofia", label: "Filosofia" },
-  { href: "#contato", label: "Contato" },
+  { href: "#desafios", label: "Desafios" },
+  { href: "#solucoes", label: "Soluções" },
+  { href: "#como-trabalhamos", label: "Como trabalhamos" },
+  { href: "#diferenciais", label: "Diferenciais" },
+  { href: "#contato", label: "Diagnóstico" },
 ];
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "KA LAB Growth — Consultoria em Growth e RevOps para líderes negros e LGBTQIA+" },
+      { title: "KA LAB Growth | Consultoria de Growth & Revenue Strategy" },
       {
         name: "description",
         content:
-          "Consultoria B2B em Growth, RevOps e ABM para empresas lideradas por pessoas negras e LGBTQIA+. Diagnóstico, Sprint Revenue System e Advisory estratégico para escalar receita com dados.",
+          "Consultoria de Growth & Revenue Strategy para empresas B2B. Estruturamos estratégias de crescimento, geração de demanda, processos comerciais e previsibilidade de receita.",
       },
       {
         name: "keywords",
         content:
-          "consultoria growth, revops, consultoria b2b, ABM, CRM, funil comercial, diversidade, liderança negra, LGBTQIA+, KA Lab, KA Lab Growth",
+          "consultoria de growth, revenue strategy, revenue operations, revops, demand generation, sales strategy, go-to-market, consultoria b2b, previsibilidade de receita, KA LAB Growth",
       },
-      { property: "og:title", content: "KA LAB Growth — Consultoria em Growth e RevOps para líderes negros e LGBTQIA+" },
+      { property: "og:title", content: "KA LAB Growth | Consultoria de Growth & Revenue Strategy" },
       {
         property: "og:description",
         content:
-          "Consultoria B2B em Growth, RevOps e ABM para empresas lideradas por pessoas negras e LGBTQIA+. Diagnóstico, Sprint Revenue System e Advisory estratégico para escalar receita com dados.",
+          "Consultoria de Growth & Revenue Strategy para empresas B2B. Estruturamos estratégias de crescimento, geração de demanda, processos comerciais e previsibilidade de receita.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
       { property: "og:image", content: logoAsset.url },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "KA LAB Growth — Consultoria em Growth e RevOps para líderes negros e LGBTQIA+" },
+      { name: "twitter:title", content: "KA LAB Growth | Consultoria de Growth & Revenue Strategy" },
       {
         name: "twitter:description",
-        content: "Consultoria B2B em Growth, RevOps e ABM para empresas lideradas por pessoas negras e LGBTQIA+. Diagnóstico, Sprint Revenue System e Advisory estratégico para escalar receita com dados.",
+        content: "Consultoria de Growth & Revenue Strategy para empresas B2B. Estruturamos estratégias de crescimento, geração de demanda, processos comerciais e previsibilidade de receita.",
       },
       { name: "twitter:image", content: logoAsset.url },
     ],
@@ -57,96 +57,60 @@ export const Route = createFileRoute("/")({
           "@type": "ProfessionalService",
           name: "KA LAB Growth",
           description:
-            "Consultoria em Growth e RevOps para empresas B2B lideradas por pessoas negras e LGBTQIA+.",
+            "Consultoria de Growth & Revenue Strategy para empresas B2B. Estruturamos estratégias de crescimento, geração de demanda, processos comerciais e previsibilidade de receita.",
           url: "https://www.kalabgrowth.com",
           logo: logoAsset.url,
           areaServed: "BR",
-          serviceType: [
-            "Consultoria em Growth",
-            "RevOps",
-            "ABM",
-            "Estruturação de CRM",
-            "Advisory Comercial",
-          ],
+          serviceType: ["Growth Strategy", "Revenue Operations", "Demand Generation", "Sales Strategy"],
         }),
       },
     ],
   }),
 });
 
-const services = [
+const problems = [
+  { icon: Unplug, t: "Oportunidades que não avançam", d: "Marketing gera demanda, mas nem sempre ela se transforma em oportunidades comerciais." },
+  { icon: GitBranch, t: "Processos desconectados", d: "Marketing, Vendas e Operações trabalham com objetivos e prioridades diferentes." },
+  { icon: Eye, t: "Falta de visibilidade", d: "A empresa não possui clareza sobre seu pipeline, indicadores e gargalos comerciais." },
+  { icon: LineChart, t: "Crescimento sem previsibilidade", d: "A tomada de decisão não está apoiada em processos e indicadores consistentes." },
+];
+
+const solutions = [
   {
-    title: "Diagnóstico Revenue Growth",
-    description: "Diagnóstico completo de Growth, CRM, RevOps e operação comercial.",
-    items: [
-      "Diagnóstico Comercial",
-      "Diagnóstico CRM",
-      "Diagnóstico Growth",
-      "Diagnóstico RevOps",
-      "Roadmap de 90 dias",
-    ],
+    id: "growth-strategy", t: "Growth Strategy",
+    d: "Estratégia de crescimento para empresas que precisam identificar oportunidades, definir prioridades e construir caminhos sustentáveis de expansão.",
+    items: ["Definição e revisão de ICP", "Posicionamento e proposta de valor", "Go-to-Market Strategy", "Planejamento estratégico de crescimento"],
   },
   {
-    title: "Sprint Revenue System",
-    description: "Estruturação completa de uma operação previsível de crescimento.",
-    items: [
-      "ICP",
-      "Segmentação",
-      "Estratégia ABM",
-      "Estruturação CRM",
-      "Funil Comercial",
-      "Processo SDR",
-      "Dashboard",
-      "Governança Comercial",
-    ],
+    id: "revenue-operations", t: "Revenue Operations",
+    d: "Integração entre Marketing, Vendas e Operações para melhorar a eficiência, a visibilidade e a gestão da receita.",
+    items: ["Estruturação de processos", "Organização de CRM e pipeline", "Indicadores e gestão de performance", "Integração entre áreas"],
   },
   {
-    title: "Advisory Growth & RevOps",
-    description: "Acompanhamento estratégico para acelerar crescimento e receita.",
-    items: [
-      "Reuniões quinzenais",
-      "Revisão de pipeline",
-      "Forecast",
-      "Métricas",
-      "Plano de ação",
-    ],
+    id: "demand-generation", t: "Demand Generation",
+    d: "Estratégias para atrair, desenvolver e converter oportunidades alinhadas ao perfil de cliente ideal.",
+    items: ["Estratégia de geração de demanda", "Inbound e Outbound", "Qualificação de oportunidades", "ABM como metodologia complementar, quando aplicável", "Planejamento de campanhas e canais"],
+  },
+  {
+    id: "sales-strategy", t: "Sales Strategy",
+    d: "Estruturação estratégica da operação comercial para melhorar produtividade, eficiência e capacidade de conversão.",
+    items: ["Estruturação de processos comerciais", "Organização de etapas e cadências", "Estratégia de Pré-vendas e Vendas", "Gestão de pipeline e indicadores"],
   },
 ];
 
-const journey = [
-  {
-    numeral: "I",
-    title: "Alinhamento de Visão",
-    body: "Iniciamos com um diagnóstico profundo para entender as particularidades da sua liderança e os desafios do seu nicho B2B atual.",
-  },
-  {
-    numeral: "II",
-    title: "Implementação Direta",
-    body: "Foco em resultados imediatos. Executamos mudanças estruturais para que a operação ganhe tração com agilidade e precisão.",
-  },
-  {
-    numeral: "III",
-    title: "Soberania de Dados",
-    body: "Capacitamos sua gestão com BI. Substituímos intuições por métricas sólidas que validam o sucesso da sua empresa inclusiva.",
-  },
+const steps = [
+  { t: "Diagnosticar", d: "Entender o cenário, os desafios, os processos e as oportunidades." },
+  { t: "Estruturar", d: "Definir prioridades, estratégias e caminhos de crescimento." },
+  { t: "Priorizar", d: "Organizar iniciativas considerando impacto, viabilidade e objetivos comerciais." },
+  { t: "Acompanhar", d: "Monitorar a evolução, avaliar resultados e ajustar as estratégias." },
 ];
 
-const philosophy = [
-  {
-    n: "01",
-    title: "Ética e ROI",
-    body: "Crescimento não é nada sem integridade. Medimos o sucesso pelo impacto financeiro e pela solidez da sua marca.",
-  },
-  {
-    n: "02",
-    title: "Agilidade Real",
-    body: "Processos dinâmicos para quem não pode perder tempo. Iteramos rápido para garantir sua vantagem competitiva.",
-  },
-  {
-    n: "03",
-    title: "Inovação Tech",
-    body: "IA e tecnologia de ponta a serviço da inclusão, removendo barreiras humanas e otimizando cada centavo investido.",
-  },
+const diffs = [
+  "Visão integrada de Marketing, Vendas e Receita",
+  "Estratégias conectadas à realidade operacional",
+  "Decisões orientadas por dados e indicadores",
+  "Priorização de iniciativas com potencial de impacto",
+  "Abordagem consultiva e personalizada",
 ];
 
 function Index() {
@@ -183,7 +147,7 @@ function Index() {
               <Instagram size={16} />
             </SocialIcon>
             <a href="#contato" className="btn-gold rounded-full px-5 py-2 text-sm font-medium">
-              Falar com a KA
+              Solicitar diagnóstico
             </a>
           </div>
 
@@ -228,7 +192,7 @@ function Index() {
                 onClick={closeMenu}
                 className="btn-gold rounded-full px-5 py-2 text-sm font-medium"
               >
-                Falar com a KA
+                Solicitar diagnóstico
               </a>
             </div>
           </div>
@@ -242,25 +206,25 @@ function Index() {
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 md:py-32 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="mb-6 text-xs uppercase tracking-[0.35em] text-gold">
-              Inteligência em crescimento para lideranças diversas
+              Consultoria de Growth &amp; Revenue Strategy
             </p>
             <h1 className="font-display text-5xl leading-[1.05] md:text-6xl lg:text-7xl">
-              Impulsionamos empresas B2B lideradas por{" "}
-              <span className="text-gold-gradient italic">pessoas negras e LGBTQIA+</span>.
+              Crescimento não acontece por acaso.{" "}
+              <span className="text-gold-gradient italic">É resultado de estratégia.</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg text-muted-foreground">
-              Consultoria em Growth e RevOps para negócios inclusivos. Trazemos escala e estrutura
-              para quem pauta a inovação.
+              Ajudamos empresas a conectar Marketing, Vendas e Operações para construir estratégias de
+              crescimento sustentáveis e maior previsibilidade de receita.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#manifesto" className="btn-gold rounded-full px-8 py-3 text-sm font-medium">
-                O que fazemos
+              <a href="#contato" className="btn-gold rounded-full px-8 py-3 text-sm font-medium">
+                Solicitar diagnóstico
               </a>
               <a
-                href="#contato"
+                href="#solucoes"
                 className="rounded-full border border-gold/60 px-8 py-3 text-sm font-medium text-foreground hover:bg-gold/10 transition"
               >
-                Falar com a KA
+                Conhecer nossas soluções
               </a>
             </div>
           </div>
@@ -301,72 +265,51 @@ function Index() {
         </div>
       </section>
 
-      {/* MANIFESTO */}
-      <section id="manifesto" className="border-t border-border/60 py-24">
+      {/* DESAFIOS */}
+      <section id="desafios" className="scroll-mt-28 border-t border-border/60 bg-card/40 py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs uppercase tracking-[0.35em] text-gold">Conheça a essência da KA LAB</p>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl md:text-5xl">
-            Escalando o potencial da <span className="text-gold-gradient">diversidade</span>.
-          </h2>
-          <p className="mt-6 max-w-3xl text-lg text-muted-foreground">
-            Focamos em acelerar negócios B2B com liderança negra e LGBTQIA+. Unimos RevOps e
-            tecnologia para transformar complexidade em resultados sustentáveis, garantindo que o
-            seu crescimento reflita a sua visão de mundo.
-          </p>
-
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
-            {[
-              {
-                t: "Propósito",
-                b: "Gerar vantagem competitiva para lideranças sub-representadas, aliando inteligência de dados com processos comerciais eficientes para escalar empresas com forte impacto social.",
-              },
-              {
-                t: "Direção",
-                b: "Ser a principal parceira estratégica de empreendedores negros e LGBTQIA+ que buscam excelência operacional e liderança de mercado baseada em dados reais.",
-              },
-              {
-                t: "Nosso Valor",
-                b: "Aliamos o rigor técnico de RevOps ao compromisso com a diversidade. Transformamos dados em crescimento real, eliminando gargalos para quem está construindo o futuro corporativo.",
-              },
-            ].map((x) => (
-              <article
-                key={x.t}
-                className="border-gold-gradient rounded-2xl p-8 hover:-translate-y-1 transition"
-              >
-                <h3 className="font-display text-2xl text-gold">{x.t}</h3>
-                <p className="mt-4 text-muted-foreground leading-relaxed">{x.b}</p>
-              </article>
+          <div className="grid gap-12 lg:grid-cols-2">
+            <h2 className="font-display text-4xl leading-tight md:text-5xl">
+              Sua empresa está crescendo, mas sua operação está preparada para{" "}
+              <span className="text-gold-gradient">sustentar esse crescimento</span>?
+            </h2>
+            <div className="space-y-5 text-lg text-muted-foreground">
+              <p>Crescer exige mais do que gerar leads ou aumentar o esforço comercial.</p>
+              <p>É preciso ter clareza sobre onde estão as oportunidades, como Marketing e Vendas trabalham juntos e quais processos sustentam a geração de receita.</p>
+              <p>Quando essas estruturas não estão conectadas, o crescimento perde eficiência, a operação acumula gargalos e as decisões passam a depender mais de percepção do que de dados.</p>
+            </div>
+          </div>
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {problems.map(({ icon: Icon, t, d }) => (
+              <div key={t} className="border-gold-gradient rounded-2xl p-7 transition hover:-translate-y-1">
+                <Icon className="text-gold" size={26} strokeWidth={1.5} aria-hidden />
+                <h3 className="mt-6 font-display text-2xl">{t}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SERVIÇOS */}
-      <section id="servicos" className="border-t border-border/60 py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="flex items-end justify-between flex-wrap gap-6">
-            <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-gold">O que oferecemos</p>
-              <h2 className="mt-4 font-display text-4xl md:text-5xl">Nossos Serviços</h2>
-            </div>
-            <p className="max-w-md text-muted-foreground">
-              Três frentes complementares para diagnosticar, estruturar e sustentar a operação
-              comercial da sua empresa.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {services.map((s, i) => (
-              <article
-                key={s.title}
-                className="group relative flex flex-col rounded-2xl border border-border bg-card p-8 hover:border-gold/60 transition"
-              >
-                <span className="font-display text-6xl text-gold/20 leading-none">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-6 font-display text-2xl text-foreground">{s.title}</h3>
-                <p className="mt-3 text-muted-foreground">{s.description}</p>
-                <ul className="mt-6 space-y-2 text-sm">
+      {/* SOLUÇÕES */}
+      <section id="solucoes" className="scroll-mt-28 border-t border-border/60 py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <p className="text-xs uppercase tracking-[0.35em] text-gold">Soluções</p>
+          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight md:text-5xl">
+            Estratégia, estrutura e direção para <span className="text-gold-gradient">acelerar seu crescimento</span>.
+          </h2>
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+            Conectamos diferentes dimensões da operação empresarial para transformar desafios de
+            crescimento em estratégias e planos de ação.
+          </p>
+          <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {solutions.map((s, i) => (
+              <article key={s.id} id={s.id} className="group flex flex-col rounded-2xl border border-border bg-card p-7 transition hover:border-gold/60">
+                <span className="font-display text-5xl leading-none text-gold/25">0{i + 1}</span>
+                <h3 className="mt-5 font-display text-2xl text-gold">{s.t}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+                <p className="mt-6 text-xs uppercase tracking-[0.2em] text-foreground/70">Atuação</p>
+                <ul className="mt-3 flex-1 space-y-2 text-sm">
                   {s.items.map((it) => (
                     <li key={it} className="flex items-start gap-3">
                       <span className="mt-2 h-1 w-3 shrink-0 bg-gold" />
@@ -374,83 +317,66 @@ function Index() {
                     </li>
                   ))}
                 </ul>
+                <a href="#contato" className="mt-8 inline-flex items-center gap-2 text-sm text-gold hover:underline">
+                  Quero essa solução <ArrowRight size={14} aria-hidden />
+                </a>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* JORNADA */}
-      <section id="jornada" className="border-t border-border/60 py-24">
+      {/* COMO TRABALHAMOS */}
+      <section id="como-trabalhamos" className="scroll-mt-28 border-t border-border/60 bg-card/40 py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs uppercase tracking-[0.35em] text-gold">Método</p>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl">
-            A jornada na <span className="text-gold-gradient">KA LAB Growth</span>
-          </h2>
-
-          <ol className="mt-16 grid gap-10 md:grid-cols-3">
-            {journey.map((j) => (
-              <li key={j.numeral} className="relative pl-6 border-l border-gold/40">
-                <span className="absolute -left-4 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-background border border-gold text-gold font-display">
-                  {j.numeral}
-                </span>
-                <h3 className="font-display text-2xl">{j.title}</h3>
-                <p className="mt-3 text-muted-foreground">{j.body}</p>
+          <div className="max-w-3xl">
+            <p className="text-xs uppercase tracking-[0.35em] text-gold">Como trabalhamos</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight md:text-5xl">Estratégia conectada à <span className="text-gold-gradient">realidade do seu negócio</span>.</h2>
+            <p className="mt-5 text-lg text-muted-foreground">Cada empresa possui desafios, estruturas e momentos de crescimento diferentes.</p>
+            <p className="mt-3 text-lg text-muted-foreground">Por isso, nossa atuação começa com o entendimento do cenário atual, identificando gargalos e oportunidades para construir um direcionamento estratégico conectado aos objetivos do negócio.</p>
+          </div>
+          <ol className="mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
+            {steps.map((st, i) => (
+              <li key={st.t} className="relative border-l border-gold/40 pl-6 md:border-l-0 md:border-t md:pl-0 md:pt-8">
+                <span className="font-display text-4xl text-gold-gradient">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 font-display text-2xl">{st.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{st.d}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* FILOSOFIA */}
-      <section id="filosofia" className="border-t border-border/60 py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs uppercase tracking-[0.35em] text-gold">Fundamentos</p>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl md:text-5xl">Nossa Filosofia</h2>
-          <p className="mt-6 max-w-2xl text-muted-foreground">
-            Fundamentos que aplicamos para elevar o patamar de empresas lideradas por minorias.
-          </p>
-
-          <div className="mt-16 grid gap-px bg-border md:grid-cols-3 rounded-2xl overflow-hidden">
-            {philosophy.map((p) => (
-              <div key={p.n} className="bg-background p-10">
-                <span className="font-display text-5xl text-gold-gradient">{p.n}</span>
-                <h3 className="mt-6 font-display text-2xl">{p.title}</h3>
-                <p className="mt-3 text-muted-foreground">{p.body}</p>
-              </div>
-            ))}
+      {/* DIFERENCIAIS */}
+      <section id="diferenciais" className="scroll-mt-28 border-t border-border/60 py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2">
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-gold">Diferenciais</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight md:text-5xl">
+              Mais do que recomendações. <span className="text-gold-gradient">Direcionamento estratégico</span> para decisões melhores.
+            </h2>
           </div>
-        </div>
-      </section>
-
-      {/* POSICIONAMENTO */}
-      <section className="border-t border-border/60 py-28">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <p className="text-xs uppercase tracking-[0.35em] text-gold">Posicionamento KA</p>
-          <blockquote className="mt-8 font-display text-3xl md:text-4xl leading-tight">
-            Aceleramos o agora para garantir que a{" "}
-            <span className="text-gold-gradient">diversidade lidere o amanhã</span> do mercado B2B.
-          </blockquote>
-          <p className="mt-8 text-muted-foreground">
-            Na KA LAB GROWTH, acreditamos que a tecnologia e os dados são ferramentas de
-            emancipação. Nossa missão é oferecer a empresas de pessoas negras e LGBTQIA+ a mesma
-            inteligência de grandes corporações. Unimos rigor analítico e consciência social para
-            desmistificar o crescimento B2B. Estratégia, RevOps e ABM são os pilares que usamos
-            para construir o seu espaço de destaque.
-          </p>
+          <ul className="space-y-5">
+            {diffs.map((d) => (
+              <li key={d} className="flex items-start gap-4 border-b border-border/60 pb-5 text-lg">
+                <Check className="mt-1 shrink-0 text-gold" size={20} aria-hidden />
+                {d}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* CONTATO */}
-      <section id="contato" className="border-t border-border/60 py-24">
+      <section id="contato" className="scroll-mt-28 border-t border-border/60 py-24">
         <div className="mx-auto max-w-3xl px-6">
-          <p className="text-xs uppercase tracking-[0.35em] text-gold text-center">Contato</p>
+          <p className="text-xs uppercase tracking-[0.35em] text-gold text-center">Solicitar diagnóstico</p>
           <h2 className="mt-4 text-center font-display text-4xl md:text-5xl">
-            Vamos escalar sua <span className="text-gold-gradient">visão de negócio</span> juntos
+            Sua empresa está preparada para crescer com <span className="text-gold-gradient">mais previsibilidade</span>?
           </h2>
           <p className="mt-4 text-center text-muted-foreground">
-            Seja você uma liderança negra ou LGBTQIA+, estamos prontos para otimizar sua jornada
-            comercial agora.
+            Vamos entender os desafios da sua operação e identificar oportunidades para estruturar o
+            próximo estágio de crescimento.
           </p>
 
           <form
@@ -502,9 +428,9 @@ function Index() {
                 className="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground focus:border-gold focus:outline-none"
               >
                 <option value="">Selecione…</option>
-                <option>Diagnóstico Revenue Growth</option>
-                <option>Sprint Revenue System</option>
-                <option>Advisory Growth &amp; RevOps</option>
+                {solutions.map((s) => (
+                  <option key={s.id}>{s.t}</option>
+                ))}
               </select>
             </div>
             <div>
@@ -522,7 +448,7 @@ function Index() {
               disabled={status === "loading"}
               className="btn-gold w-full rounded-full py-3 text-sm font-medium disabled:opacity-60"
             >
-              {status === "loading" ? "Enviando…" : "Enviar"}
+              {status === "loading" ? "Enviando…" : "Solicitar diagnóstico"}
             </button>
             {feedback && (
               <p
